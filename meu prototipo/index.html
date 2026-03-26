@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Organizador de Tarefas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      margin-top: 50px;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 350px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input {
+      width: 70%;
+      padding: 8px;
+    }
+
+    button {
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: #eee;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .alta { color: red; }
+    .media { color: orange; }
+    .baixa { color: green; }
+
+    .done {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Minhas Tarefas</h2>
+  
+  <input type="text" id="tarefaInput" placeholder="Digite uma tarefa">
+  <button onclick="addTarefa()">Adicionar</button>
+
+  <ul id="lista"></ul>
+</div>
+
+<script>
+  function definirPrioridade(texto) {
+    texto = texto.toLowerCase();
+
+    if (texto.includes("urgente") || texto.includes("hoje") || texto.includes("prova")) {
+      return "alta";
+    } else if (texto.includes("importante") || texto.includes("trabalho")) {
+      return "media";
+    } else {
+      return "baixa";
+    }
+  }
+
+  function addTarefa() {
+    const input = document.getElementById("tarefaInput");
+    const texto = input.value;
+
+    if (texto === "") return;
+
+    const prioridade = definirPrioridade(texto);
+
+    const li = document.createElement("li");
+
+    li.innerHTML = `
+      <span class="${prioridade}">${texto} (${prioridade})</span>
+      <div>
+        <button onclick="concluir(this)">✔</button>
+        <button onclick="remover(this)">❌</button>
+      </div>
+    `;
+
+    document.getElementById("lista").appendChild(li);
+    input.value = "";
+  }
+
+  function concluir(botao) {
+    botao.parentElement.parentElement.classList.toggle("done");
+  }
+
+  function remover(botao) {
+    botao.parentElement.parentElement.remove();
+  }
+</script>
+
+</body>
+</html>
